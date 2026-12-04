@@ -99,13 +99,15 @@ The best checkpoint was saved at epoch 98.
 
 ## 🧪 Experiments and Challenges
 
-During development, multiple approaches were explored.
+During development, multiple approaches and datasets were explored.
 
-### 1. Objaverse Dataset
+### 1. Dataset Exploration – Objaverse and Meshy AI
 
-Initially experimented with Objaverse for collecting 3D assets. However, keyword-based extraction still returned many unrelated objects, making dataset filtering difficult.
+Initially experimented with **Objaverse** to collect 3D assets. However, keyword-based extraction returned many unrelated objects, making it difficult to build a focused fantasy creature dataset.
 
-**Decision:** Shifted to a more focused collection of fantasy creature models.
+To address this, switched to the **MESHY.AI 3D Creatures Labelled Dataset**, which provided a more relevant collection of fantasy creature models.
+
+**Decision:** Used the Meshy AI dataset as the primary dataset for FantasyForge, consisting of 362 3D creature models in PLY format.
 
 ### 2. Point Cloud Reconstruction
 

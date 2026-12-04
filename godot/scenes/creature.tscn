@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://caffxoqxa02xr"]
+
+[ext_resource type="Script" uid="uid://culmk65gaitja" path="res://scripts/creature.gd" id="1_upmfi"]
+
+[node name="Creature" type="Node3D" unique_id=698538571]
+script = ExtResource("1_upmfi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1222405011]
+
+[node name="HitArea" type="Area3D" parent="." unique_id=1066926974]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitArea" unique_id=532714231]

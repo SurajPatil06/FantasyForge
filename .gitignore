@@ -1,0 +1,75 @@
+
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python package/build files
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ==============================
+# Jupyter
+# ==============================
+.ipynb_checkpoints/
+
+# ==============================
+# IDE and editor
+# ==============================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ==============================
+# Dataset
+# ==============================
+dataset/raw/
+dataset/voxels/
+
+# ==============================
+# Model checkpoints
+# ==============================
+outputs/checkpoints/
+*.pth
+*.pt
+*.ckpt
+
+# ==============================
+# Generated models and outputs
+# ==============================
+outputs/generated/
+*.obj
+*.mtl
+
+# ==============================
+# Logs
+# ==============================
+*.log
+logs/
+
+# ==============================
+# OS files
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# Environment variables / secrets
+# ==============================
+.env
+.env.*
+!.env.example

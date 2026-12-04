@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://blvcj74nqupj8"]
+
+[ext_resource type="Texture2D" uid="uid://cqs5ct0kjg6i1" path="res://addons/texture_01_normal.png" id="2_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://bklahggsacpvc" path="res://addons/purple/retro-surface-texture-black-white-colors.jpg" id="3_tefeu"]
+[ext_resource type="Texture2D" uid="uid://qcqn3roykaab" path="res://addons/purple/simple-black-and-white-brick-wall.png" id="4_tipki"]
+[ext_resource type="PackedScene" uid="uid://cyl087cagebdu" path="res://scenes/player.tscn" id="5_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://cj5p68yvvv4iq" path="res://textures/qwantani_moon_noon_puresky_4k.exr" id="5_tefeu"]
+[ext_resource type="Script" uid="uid://endxyl2o0drb" path="res://scripts/creature_manager.gd" id="6_tefeu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tefeu"]
+albedo_texture = ExtResource("3_tefeu")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tbgi4"]
+albedo_texture = ExtResource("4_tipki")
+uv1_scale = Vector3(1.615, 1.615, 1.615)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_choun"]
+albedo_texture = ExtResource("4_tipki")
+normal_enabled = true
+normal_scale = 1.5
+normal_texture = ExtResource("2_o6xl0")
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o6xl0"]
+albedo_texture = ExtResource("4_tipki")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tipki"]
+albedo_color = Color(2.2639842, 0, 0, 1)
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_o6xl0"]
+panorama = ExtResource("5_tefeu")
+energy_multiplier = 0.8
+
+[sub_resource type="Sky" id="Sky_trceg"]
+sky_material = SubResource("PanoramaSkyMaterial_o6xl0")
+
+[sub_resource type="Environment" id="Environment_a8y0u"]
+background_mode = 2
+background_energy_multiplier = 0.24
+sky = SubResource("Sky_trceg")
+tonemap_mode = 3
+ssil_enabled = true
+sdfgi_enabled = true
+glow_enabled = true
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0135
+
+[node name="Main" type="Node3D" unique_id=124032474]
+
+[node name="Platform" type="Node3D" parent="." unique_id=616041221]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Platform" unique_id=1754160684]
+material_override = SubResource("StandardMaterial3D_tefeu")
+use_collision = true
+size = Vector3(40, 1, 40)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Platform" unique_id=735074772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0991211, 1.8658538, 6.170253)
+material_override = SubResource("StandardMaterial3D_tbgi4")
+use_collision = true
+size = Vector3(3.4658203, 2.7582397, 3.1398926)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Platform" unique_id=1911179752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.243591, 2.1027884, 6.5112953)
+material_override = SubResource("StandardMaterial3D_tbgi4")
+use_collision = true
+size = Vector3(16.571655, 3.232109, 3.1398926)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Platform" unique_id=190758990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.264442, 5.9271817, 6.5112953)
+material_override = SubResource("StandardMaterial3D_tbgi4")
+use_collision = true
+size = Vector3(4.049164, 0.5486717, 3.1398926)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Platform" unique_id=883461818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50994873, 0.9310546, -3.7023287)
+material_override = SubResource("StandardMaterial3D_choun")
+use_collision = true
+size = Vector3(2.2874756, 0.88864136, 3.1398926)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Platform" unique_id=1071548393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7763863, 1.908113, -3.7023287)
+material_override = SubResource("StandardMaterial3D_choun")
+use_collision = true
+size = Vector3(3.737152, 0.5395355, 3.1398926)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Platform" unique_id=148822495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.17423, 2.2808352, -3.7023287)
+material_override = SubResource("StandardMaterial3D_choun")
+use_collision = true
+size = Vector3(3.224945, 0.5395355, 3.1398926)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Platform" unique_id=1101997191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.134764, 2.8467073, -3.7023287)
+material_override = SubResource("StandardMaterial3D_choun")
+use_collision = true
+size = Vector3(1.9420776, 0.5395355, 3.1398926)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Platform" unique_id=1447757894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7052817, 1.4031172, 1.949894)
+material_override = SubResource("StandardMaterial3D_o6xl0")
+use_collision = true
+size = Vector3(2.2874756, 1.8066254, 3.1398926)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Platform" unique_id=448260821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.854168, 1.9193814, -0.1967287)
+material_override = SubResource("StandardMaterial3D_choun")
+use_collision = true
+size = Vector3(3.170105, 4.231598, 10.215485)
+
+[node name="lights" type="Node3D" parent="Platform" unique_id=101891266]
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Platform" unique_id=536991959]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0878669, 0)
+material_override = SubResource("StandardMaterial3D_tipki")
+
+[node name="envi" type="Node3D" parent="." unique_id=267864318]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="envi" unique_id=681247606]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_color = Color(0.44658893, 0.61582214, 0.9183553, 1)
+light_energy = 0.525
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="envi" unique_id=1813437706]
+environment = SubResource("Environment_a8y0u")
+
+[node name="Player" parent="." unique_id=1127896140 instance=ExtResource("5_tbgi4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18534088, 0.6314523, 0.6876559)
+
+[node name="CreatureManager" type="Node3D" parent="." unique_id=1846815372]
+script = ExtResource("6_tefeu")
+
+[node name="HTTPRequest" type="HTTPRequest" parent="CreatureManager" unique_id=1984798398]

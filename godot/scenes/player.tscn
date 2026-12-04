@@ -1,0 +1,232 @@
+[gd_scene format=3 uid="uid://cyl087cagebdu"]
+
+[ext_resource type="Script" uid="uid://cdfc3643ai1b4" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Shader" uid="uid://dbxvfpciwh4n6" path="res://scripts/postprocessing.gdshader" id="2_g2els"]
+[ext_resource type="PackedScene" uid="uid://jiu0ehtl1ee7" path="res://scenes/katna.tscn" id="2_qhqgy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g2els"]
+shader = ExtResource("2_g2els")
+shader_parameter/thickness = 0.05
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_g2els"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_3vyb7"]
+resource_name = "jump"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.01, 0.100000024, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.1, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.05235988, 0, 0.034906585), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_qhqgy"]
+resource_name = "landing"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.01, 0.100000024, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.1, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.05235988, 0, 0.034906585), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qhqgy"]
+_data = {
+&"RESET": SubResource("Animation_g2els"),
+&"jump": SubResource("Animation_3vyb7"),
+&"landing": SubResource("Animation_qhqgy")
+}
+
+[sub_resource type="Animation" id="Animation_qlg0r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.275, -0.30999994, -0.23)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.34033918, -3.1415925, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_dqkch"]
+resource_name = "attack_1"
+length = 0.46666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.26666668, 0.46666667),
+"transitions": PackedFloat32Array(1, 1, 1.1486989, 1),
+"update": 0,
+"values": [Vector3(0.275, -0.30999994, -0.23), Vector3(0.275, -0.30999994, -0.23), Vector3(0.205, -0.41, -0.515), Vector3(0.275, -0.30999994, -0.23)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.26666668, 0.46666667),
+"transitions": PackedFloat32Array(1, 1, 1.071774, 1),
+"update": 0,
+"values": [Vector3(-0.34033918, -3.1415925, 0), Vector3(-0.65449846, -3.1415927, 0), Vector3(0.27925268, -2.3387413, 1.0646509), Vector3(-0.34033918, -3.1415925, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qlg0r"]
+_data = {
+&"RESET": SubResource("Animation_qlg0r"),
+&"attack_1": SubResource("Animation_dqkch")
+}
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3vyb7"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g2els"]
+height = 1.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3h0su"]
+size = Vector3(1.9953613, 2.4101563, 0.9511719)
+
+[node name="Player" type="Node3D" unique_id=1075518950]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=2078693434]
+script = ExtResource("1_3vyb7")
+
+[node name="neck" type="Node3D" parent="CharacterBody3D" unique_id=481736625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+
+[node name="head" type="Node3D" parent="CharacterBody3D/neck" unique_id=132890454]
+
+[node name="eyes" type="Node3D" parent="CharacterBody3D/neck/head" unique_id=1374324680]
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/neck/head/eyes" unique_id=787412349]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="CharacterBody3D/neck/head/eyes/Camera3D" unique_id=1352389517]
+
+[node name="ColorRect" type="ColorRect" parent="CharacterBody3D/neck/head/eyes/Camera3D/CanvasLayer" unique_id=1733265196]
+material = SubResource("ShaderMaterial_g2els")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CharacterBody3D/neck/head/eyes" unique_id=1345896545]
+libraries/ = SubResource("AnimationLibrary_qhqgy")
+
+[node name="katna" parent="CharacterBody3D/neck/head" unique_id=1083631661 instance=ExtResource("2_qhqgy")]
+transform = Transform3D(-1.37, 6.905271e-08, -1.9499885e-07, 0, 1.2914189, 0.45731542, 2.0686426e-07, 0.45731542, -1.2914189, 0.275, -0.30999994, -0.23)
+
+[node name="katana_animation" type="AnimationPlayer" parent="CharacterBody3D/neck/head/katna" unique_id=1999064280]
+libraries/ = SubResource("AnimationLibrary_qlg0r")
+
+[node name="standing_collision_shape" type="CollisionShape3D" parent="CharacterBody3D" unique_id=127888604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_3vyb7")
+
+[node name="crouching_collision_shape" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1815284569]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("CapsuleShape3D_g2els")
+
+[node name="crouch_checker_ray" type="RayCast3D" parent="CharacterBody3D" unique_id=1694265274]
+target_position = Vector3(0, 2, 0)
+
+[node name="left_wallrun_ray" type="RayCast3D" parent="CharacterBody3D" unique_id=1558845542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+target_position = Vector3(-1, 0, 0)
+
+[node name="right_wallrun_ray" type="RayCast3D" parent="CharacterBody3D" unique_id=1891219387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+target_position = Vector3(1, 0, 0)
+
+[node name="hit box" type="Area3D" parent="CharacterBody3D" unique_id=1629108708]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D/hit box" unique_id=560364875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0028076172, 1.5743697, -0.97058594)
+shape = SubResource("BoxShape3D_3h0su")
+
+[connection signal="area_entered" from="CharacterBody3D/hit box" to="CharacterBody3D" method="_on_hit_box_area_entered"]
+[connection signal="body_entered" from="CharacterBody3D/hit box" to="CharacterBody3D" method="_on_hit_box_body_entered"]
